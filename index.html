@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MS FLOWERS: Blumen 🌸 Lübeck | Hamburg</title>
+    <meta
+      name="description"
+      content="Магазин квітів українською: стрічка букетів із конструктором (колір, кількість стебел, упаковка), каталог готових букетів, кошик, оформлення замовлення з доставкою й оплатою, підписка на букети з пакетами та сторінка доставки. Букети зібрані з фотореалістичних квітів, які перефарбовуються під обраний колір, ціни в євро, доставка: Любек, Гамбург та околиці."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600;700&family=Playfair+Display:ital,wght@1,400;1,500&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <link rel="icon" href="assets/logo.jpg" />
+    <meta name="theme-color" content="#7a2034" />
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/effects.css" />
+  </head>
+  <body class="pre">
+    <div id="load" role="status">Готуємо квіти…</div>
+    <div id="fxLoader" aria-hidden="true" hidden>
+      <div class="mark"><b>MS</b> <i>Flowers</i></div>
+      <div class="sub">Blumen · Lübeck · Hamburg <span id="fxPct">0</span></div>
+    </div>
+    <div id="stage">
+      <div id="fxBg" aria-hidden="true"><i></i><i></i></div>
+      <div id="fxWord" aria-hidden="true"></div>
+      <canvas id="fxRibB" class="fxRib" aria-hidden="true"></canvas>
+      <canvas id="fxRibF" class="fxRib" aria-hidden="true"></canvas>
+      <div id="fxStamp" class="fade-in" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <defs><path id="fxArc" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" /></defs>
+          <text><textPath href="#fxArc" textLength="284">MS FLOWERS · LÜBECK · HAMBURG · </textPath></text>
+        </svg>
+        <img src="assets/logo.jpg" alt="" />
+      </div>
+      <div
+        id="panel"
+        aria-hidden="true"
+      ></div>
+      <div id="pillUI" class="fade-in" aria-hidden="true">
+        <div class="lab" id="pLab">Букет з троянд</div>
+        <div class="wm" id="pWm">Т</div>
+        <div class="plab" id="pPlab">Ціна</div>
+        <div class="price" id="pPrice"></div>
+      </div>
+      <div id="title" class="fade-in" aria-live="polite">
+        <span class="in"
+          ><span class="g">Скажіть це</span> <span class="s">трояндами.</span></span
+        >
+      </div>
+
+      <div id="eyebrow" class="fade-in hero-ui"><b id="eN">02</b><i></i><span id="eT">Зізнання</span></div>
+      <div id="story" class="fade-in hero-ui">
+        <p id="sSub"></p>
+        <div class="buy">
+          <button class="cta-btn" id="cta" type="button">Скласти букет</button>
+          <span class="s" id="sPrice"></span>
+          <button class="plus" id="pPlus" type="button" aria-label="Додати в кошик">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+          </button>
+        </div>
+      </div>
+      <dl id="info" class="fade-in hero-ui">
+        <dt>У букеті</dt>
+        <dd id="iIn"></dd>
+        <dt>Коли дарують</dt>
+        <dd id="iFor"></dd>
+        <dt>На листівці</dt>
+        <dd class="s" id="iCard"></dd>
+      </dl>
+      <div id="count" class="fade-in">02 <span class="of">/ 06</span></div>
+      <div id="ctrl" class="fade-in">
+        <button class="arrow" id="prev" aria-label="Попередній букет">
+          <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+        </button>
+        <div id="fxDash" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <button class="arrow" id="next" aria-label="Наступний букет">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </button>
+      </div>
+      <div id="finale" aria-hidden="true">
+        <h2><span class="g">П’ять букетів.</span> <span class="s">Усі почуття.</span></h2>
+        <p>Оберіть готовий або складіть свій: колір, кількість, упаковка.</p>
+        <div class="buy">
+          <a class="cta-btn" href="#katalog">Перейти до каталогу</a>
+          <a class="more" href="#pidpyska">Підписка на букети</a>
+        </div>
+      </div>
+      <div
+        id="openBack"
+        aria-hidden="true"
+        style="position: fixed; inset: 0; z-index: 3; pointer-events: none"
+      >
+        <div
+          class="wm"
+          id="oWm"
+          style="
+            opacity: 0;
+            color: color-mix(in srgb, var(--on) 10%, transparent);
+          "
+        >
+          Т
+        </div>
+      </div>
+      <div id="openUI" aria-hidden="true">
+        <div class="item on-panel oname" id="oName">Букет з троянд</div>
+        <div class="item on-panel oplab" id="oPlab">Ціна</div>
+        <div class="item on-panel oprice" id="oPrice"></div>
+        <button class="item plus" id="oPlus" aria-label="Додати в кошик">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+        </button>
+        <button class="item" id="back" aria-label="Назад до всіх букетів">
+          <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+          <span>Назад</span>
+        </button>
+        <div class="item" id="ctitle">
+          <span class="g">Складіть</span><span class="s">свій букет</span>
+        </div>
+        <div class="item tabs" id="tabs" role="tablist">
+          <button
+            class="tab"
+            data-t="0"
+            role="tab"
+            aria-selected="true"
+            aria-label="Колір квітів"
+          >
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="6.8" r="3" />
+              <circle cx="17" cy="10.4" r="3" />
+              <circle cx="15.1" cy="16.2" r="3" />
+              <circle cx="8.9" cy="16.2" r="3" />
+              <circle cx="7" cy="10.4" r="3" />
+              <circle cx="12" cy="12" r="1.5" />
+            </svg>
+          </button>
+          <button
+            class="tab"
+            data-t="1"
+            role="tab"
+            aria-selected="false"
+            aria-label="Кількість"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M6 21V11M12 21V6.5M18 21V14" />
+              <circle cx="6" cy="9" r="2" />
+              <circle cx="12" cy="4.5" r="2" />
+              <circle cx="18" cy="12" r="2" />
+            </svg>
+          </button>
+          <button
+            class="tab"
+            data-t="2"
+            role="tab"
+            aria-selected="false"
+            aria-label="Упаковка"
+          >
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M3.5 5.5L12 21l8.5-15.5M3.5 5.5c3.5 1.8 13.5 1.8 17 0M8 7.4L12 21"
+              />
+            </svg>
+          </button>
+          <button
+            class="tab"
+            data-t="3"
+            role="tab"
+            aria-selected="false"
+            aria-label="Готові букети"
+          >
+            <svg viewBox="0 0 24 24">
+              <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
+              <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
+              <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
+              <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
+            </svg>
+          </button>
+        </div>
+        <div class="item" id="optLabel">Колір квітів</div>
+        <div class="item opts" id="opts"></div>
+        <div class="item" id="sum"></div>
+      </div>
+
+      <nav id="nav" class="fade-in">
+        <a id="logo" href="#" aria-label="MS FLOWERS, головна">MS FLOWERS</a>
+        <div id="links">
+          <a href="#katalog">Букети</a><a href="#pidpyska">Підписка</a
+          ><a href="#dostavka">Доставка</a
+          ><a href="#kosh" id="bagLink"
+            ><span id="bag">Кошик (<span id="bagN">0</span>)</span></a
+          >
+        </div>
+      </nav>
+      <div id="fly"></div>
+    </div>
+    <div id="shop" hidden>
+      <button class="skip" type="button" id="skip">Перейти до змісту</button>
+      <header id="shHead">
+        <div class="sh-in">
+          <a class="logo" href="#" aria-label="MS FLOWERS, головна">MS FLOWERS</a>
+          <nav aria-label="Основна навігація">
+            <a href="#">Конструктор</a
+            ><a href="#katalog" data-r="katalog">Каталог</a
+            ><a href="#pidpyska" data-r="pidpyska">Підписка</a
+            ><a href="#dostavka" data-r="dostavka">Доставка</a
+            ><a href="#kosh" data-r="kosh"
+              >Кошик<span class="bdg shN" data-n="0">0</span></a
+            >
+          </nav>
+          <a class="cartl" href="#kosh" data-r="kosh"
+            >Кошик<span class="bdg shN" data-n="0">0</span></a
+          >
+        </div>
+      </header>
+      <main id="shMain" tabindex="-1"></main>
+      <footer id="shFoot">
+        <div class="sh-in">
+          <div>
+            <b>MS FLOWERS</b>Магазин квітів. Асортимент і ціни
+          </div>
+          <div>
+            <b>Магазин</b><a href="#katalog">Каталог букетів</a
+            ><a href="#pidpyska">Підписка на букети</a
+            ><a href="#">Скласти свій букет</a>
+          </div>
+          <div>
+            <b>Покупцям</b><a href="#dostavka">Доставка й оплата</a
+            ><a href="#kosh">Кошик</a>
+          </div>
+          <div>
+            <b>Контакти</b>Телефон, адреса й графік роботи магазину будуть
+            вказані тут.
+          </div>
+        </div>
+      </footer>
+    </div>
+    <div id="toast" role="status"></div>
+    <div id="fxWipe" aria-hidden="true">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path /><path /></svg>
+      <span></span>
+    </div>
+    <canvas id="fxPetals" aria-hidden="true"></canvas>
+    <div id="fxCur" aria-hidden="true"><i></i><b><span></span></b></div>
+
+    <script src="js/sprites.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
